@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng bình phương các số chẵn trong mảng</title>
+</head>
+<body>
+  <h2>Tính tổng bình phương các số chẵn trong mảng</h2>
+
+  <label>Nhập các số (cách nhau bằng dấu phẩy):</label><br>
+  <input type="text" id="arrayInput" placeholder="Ví dụ: 1,2,3,4,5,6"><br><br>
+
+  <button onclick="calculateSum()">Tính tổng</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function tính tổng bình phương các số chẵn
+    const sumEvenSquares = arr => 
+      arr.filter(x => x % 2 === 0)     // Lọc ra số chẵn
+         .map(x => x * x)              // Bình phương từng số
+         .reduce((sum, x) => sum + x, 0); // Tính tổng
+
+    // Xử lý khi bấm nút
+    const calculateSum = () => {
+      const input = document.getElementById("arrayInput").value.trim();
+
+      if (!input) {
+        document.getElementById("result").textContent = "Vui lòng nhập các số vào mảng!";
+        return;
+      }
+
+      const arr = input.split(",").map(Number); // Chuyển chuỗi thành mảng số
+
+      if (arr.some(isNaN)) {
+        document.getElementById("result").textContent = "Vui lòng nhập đúng định dạng (ví dụ: 2,4,6)";
+        return;
+      }
+
+      const total = sumEvenSquares(arr);
+      document.getElementById("result").textContent = 
+        `Tổng bình phương các số chẵn trong mảng là: ${total}`;
+    };
+  </script>
+</body>
+</html>

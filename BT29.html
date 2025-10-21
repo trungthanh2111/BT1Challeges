@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra số hoàn hảo</title>
+</head>
+<body>
+  <h2>Kiểm tra số hoàn hảo</h2>
+
+  <label>Nhập một số nguyên dương:</label><br>
+  <input type="number" id="number" placeholder="Ví dụ: 28"><br><br>
+
+  <button onclick="checkPerfect()">Kiểm tra</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function kiểm tra số hoàn hảo
+    const isPerfect = num => {
+      if (num <= 1) return false;
+      let sum = 0;
+      for (let i = 1; i <= num / 2; i++) {
+        if (num % i === 0) sum += i;
+      }
+      return sum === num;
+    };
+
+    // Xử lý khi bấm nút
+    const checkPerfect = () => {
+      const num = parseInt(document.getElementById("number").value);
+
+      if (isNaN(num) || num <= 0) {
+        document.getElementById("result").textContent = "Vui lòng nhập số nguyên dương hợp lệ!";
+        return;
+      }
+
+      const message = isPerfect(num)
+        ? `${num} là số hoàn hảo!`
+        : `${num} không phải là số hoàn hảo.`;
+        
+      document.getElementById("result").textContent = message;
+    };
+  </script>
+</body>
+</html>

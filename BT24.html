@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra số dương</title>
+</head>
+<body>
+  <h2>Kiểm tra số có phải là số dương</h2>
+
+  <label>Nhập một số bất kỳ:</label><br>
+  <input type="number" id="number" placeholder="Ví dụ: 5"><br><br>
+
+  <button onclick="checkPositive()">Kiểm tra</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function kiểm tra số dương
+    const isPositive = num => num > 0;
+
+    // Xử lý khi bấm nút
+    const checkPositive = () => {
+      const num = parseFloat(document.getElementById("number").value);
+
+      if (isNaN(num)) {
+        document.getElementById("result").textContent = "Vui lòng nhập một số hợp lệ!";
+        return;
+      }
+
+      const message = isPositive(num)
+        ? "Đây là số dương (lớn hơn 0)."
+        : "Đây KHÔNG PHẢI là số dương.";
+        
+      document.getElementById("result").textContent = message;
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kiểm tra năm nhuận</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background:#f7f7f7; color:#222; }
+    .card { background:#fff; padding:16px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); max-width:480px; margin:auto; }
+    input[type="number"] { width:100%; padding:8px; font-size:16px; margin:8px 0; box-sizing:border-box; }
+    button { padding:10px 14px; font-size:16px; cursor:pointer; border-radius:6px; border:none; background:#1976d2; color:#fff; }
+    .result { margin-top:12px; font-weight:600; }
+    .hint { color:#555; font-size:14px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kiểm tra năm nhuận</h2>
+    <p>Nhập một năm (ví dụ: 2024) và bấm <strong>Kiểm tra</strong>.</p>
+
+    <label for="year">Năm:</label>
+    <input id="year" type="number" min="-9999" placeholder="Nhập năm (ví dụ: 2024)" />
+
+    <div style="display:flex;gap:8px;">
+      <button id="checkBtn">Kiểm tra</button>
+      <button id="clearBtn" type="button">Xoá</button>
+    </div>
+
+    <div id="output" class="result" aria-live="polite"></div>
+    <div class="hint">
+      Luật: <em>năm nhuận nếu chia hết cho 4</em>, <em>nhưng nếu chia hết cho 100 thì không phải năm nhuận</em>, <em>ngoại trừ chia hết cho 400 vẫn là năm nhuận</em>.
+    </div>
+  </div>
+
+  <script>
+    // Arrow function kiểm tra năm nhuận theo quy tắc Gregorius:
+    // chia hết cho 4 và không chia hết cho 100, hoặc chia hết cho 400.
+    const isLeapYear = year => (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+
+    // Lấy element
+    const yearInput = document.getElementById('year');
+    const checkBtn = document.getElementById('checkBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const output = document.getElementById('output');
+
+    // Xử lý khi bấm Kiểm tra
+    checkBtn.addEventListener('click', () => {
+      // parseInt đảm bảo chuyển chuỗi sang số nguyên
+      const raw = yearInput.value.trim();
+      if (raw === '') {
+        output.textContent = 'Vui lòng nhập năm.';
+        output.style.color = 'crimson';
+        return;
+      }
+
+      // Chuyển sang số, xử lý trường hợp nhập số thập phân -> lấy phần nguyên
+      const year = parseInt(raw, 10);
+
+      // Kiểm tra hợp lệ: thực tế mọi số nguyên đều có thể xét (cả âm nếu muốn)
+      if (Number.isNaN(year)) {
+        output.textContent = 'Giá trị không hợp lệ. Vui lòng nhập số nguyên cho năm.';
+        output.style.color = 'crimson';
+        return;
+      }
+
+      // Hiển thị kết quả
+      if (isLeapYear(year)) {
+        output.textContent = `Năm ${year} là năm nhuận.`;
+        output.style.color = '#0a7f2f';
+      } else {
+        output.textContent = `Năm ${year} không phải năm nhuận.`;
+        output.style.color = '#333';
+      }
+    });
+
+    // Xoá input và kết quả
+    clearBtn.addEventListener('click', () => {
+      yearInput.value = '';
+      output.textContent = '';
+      yearInput.focus();
+    });
+
+    // Hỗ trợ Enter để submit nhanh
+    yearInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkBtn.click();
+    });
+  </script>
+</body>
+</html>

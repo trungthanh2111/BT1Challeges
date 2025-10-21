@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính số ngày trong tháng</title>
+</head>
+<body>
+  <h2>Tính số ngày trong tháng</h2>
+
+  <label>Nhập tháng (1 - 12):</label><br>
+  <input type="number" id="month" placeholder="Ví dụ: 2"><br><br>
+
+  <label>Nhập năm:</label><br>
+  <input type="number" id="year" placeholder="Ví dụ: 2024"><br><br>
+
+  <button onclick="calculateDays()">Tính số ngày</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function tính số ngày trong tháng
+    const getDaysInMonth = (month, year) => new Date(year, month, 0).getDate();
+
+    // Xử lý khi bấm nút
+    const calculateDays = () => {
+      const month = parseInt(document.getElementById("month").value);
+      const year = parseInt(document.getElementById("year").value);
+
+      if (isNaN(month) || isNaN(year) || month < 1 || month > 12 || year <= 0) {
+        document.getElementById("result").textContent = "Vui lòng nhập tháng (1-12) và năm hợp lệ!";
+        return;
+      }
+
+      const days = getDaysInMonth(month, year);
+      document.getElementById("result").textContent = 
+        `Tháng ${month} năm ${year} có ${days} ngày.`;
+    };
+  </script>
+</body>
+</html>

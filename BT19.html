@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính diện tích tam giác (Heron)</title>
+</head>
+<body>
+  <h2>Tính diện tích tam giác theo công thức Heron</h2>
+
+  <label>Cạnh a:</label><br>
+  <input type="number" id="a" placeholder="Nhập cạnh a"><br><br>
+
+  <label>Cạnh b:</label><br>
+  <input type="number" id="b" placeholder="Nhập cạnh b"><br><br>
+
+  <label>Cạnh c:</label><br>
+  <input type="number" id="c" placeholder="Nhập cạnh c"><br><br>
+
+  <button onclick="calculateArea()">Tính diện tích</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function kiểm tra 3 cạnh có tạo thành tam giác không
+    const isTriangle = (a, b, c) => a + b > c && a + c > b && b + c > a;
+
+    // Arrow function tính diện tích theo công thức Heron
+    // Công thức: S = √[p(p - a)(p - b)(p - c)], với p = (a + b + c) / 2
+    const heronArea = (a, b, c) => {
+      const p = (a + b + c) / 2;
+      return Math.sqrt(p * (p - a) * (p - b) * (p - c));
+    };
+
+    // Xử lý khi bấm nút
+    const calculateArea = () => {
+      const a = parseFloat(document.getElementById("a").value);
+      const b = parseFloat(document.getElementById("b").value);
+      const c = parseFloat(document.getElementById("c").value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
+        document.getElementById("result").textContent = "Vui lòng nhập các cạnh hợp lệ!";
+        return;
+      }
+
+      if (!isTriangle(a, b, c)) {
+        document.getElementById("result").textContent = "Ba cạnh không tạo thành tam giác!";
+        return;
+      }
+
+      const area = heronArea(a, b, c);
+      document.getElementById("result").textContent = 
+        `Diện tích tam giác là: ${area.toFixed(2)} đơn vị²`;
+    };
+  </script>
+</body>
+</html>

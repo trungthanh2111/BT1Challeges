@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đếm số chữ số</title>
+</head>
+<body>
+  <h2>Đếm số chữ số trong một số nguyên</h2>
+  <input type="number" id="inputNumber" placeholder="Nhập số nguyên">
+  <button onclick="countDigits()">Đếm</button>
+  <p id="result"></p>
+
+  <script>
+    // Arrow function đếm số chữ số
+    const digitCount = (n) => {
+      n = Math.abs(n); // Loại bỏ dấu âm nếu có
+      return n.toString().length;
+    };
+
+    // Hàm xử lý khi nhấn nút
+    const countDigits = () => {
+      const number = parseInt(document.getElementById("inputNumber").value);
+      const count = digitCount(number);
+      document.getElementById("result").innerText = 
+        `Số ${number} có ${count} chữ số.`;
+    };
+  </script>
+</body>
+</html>

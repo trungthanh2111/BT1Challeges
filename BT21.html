@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đổi số thập phân sang nhị phân</title>
+</head>
+<body>
+  <h2>Chuyển đổi số thập phân sang nhị phân</h2>
+
+  <label>Nhập số thập phân:</label><br>
+  <input type="number" id="decimal" placeholder="Ví dụ: 13"><br><br>
+
+  <button onclick="convertDecimalToBinary()">Chuyển đổi</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function chuyển thập phân -> nhị phân
+    const decimalToBinary = decimal => decimal.toString(2);
+
+    // Xử lý khi bấm nút
+    const convertDecimalToBinary = () => {
+      const decimal = parseInt(document.getElementById("decimal").value);
+
+      if (isNaN(decimal) || decimal < 0) {
+        document.getElementById("result").textContent = "Vui lòng nhập số thập phân hợp lệ (>= 0)!";
+        return;
+      }
+
+      const binary = decimalToBinary(decimal);
+      document.getElementById("result").textContent = 
+        `Số nhị phân tương ứng là: ${binary}`;
+    };
+  </script>
+</body>
+</html>

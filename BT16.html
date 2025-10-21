@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính lãi suất đơn</title>
+</head>
+<body>
+  <h2>Tính lãi suất đơn sau n tháng</h2>
+
+  <label>Số tiền gốc (VND):</label><br>
+  <input type="number" id="principal" placeholder="Nhập số tiền gốc"><br><br>
+
+  <label>Lãi suất (%/tháng):</label><br>
+  <input type="number" id="rate" placeholder="Nhập lãi suất hàng tháng"><br><br>
+
+  <label>Số tháng gửi:</label><br>
+  <input type="number" id="months" placeholder="Nhập số tháng gửi"><br><br>
+
+  <button onclick="calculateSimpleInterest()">Tính lãi</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function tính lãi suất đơn
+    // Công thức: I = P * r * t
+    // P: tiền gốc, r: lãi suất/tháng (tính theo phần trăm), t: số tháng
+    const simpleInterest = (P, r, t) => P * (r / 100) * t;
+
+    // Xử lý khi bấm nút
+    const calculateSimpleInterest = () => {
+      const P = parseFloat(document.getElementById("principal").value);
+      const r = parseFloat(document.getElementById("rate").value);
+      const t = parseInt(document.getElementById("months").value);
+
+      if (isNaN(P) || isNaN(r) || isNaN(t) || P <= 0 || r < 0 || t <= 0) {
+        document.getElementById("result").textContent = "Vui lòng nhập giá trị hợp lệ!";
+        return;
+      }
+
+      const interest = simpleInterest(P, r, t);
+      const total = P + interest;
+
+      document.getElementById("result").textContent = 
+        `Tiền lãi sau ${t} tháng: ${interest.toLocaleString()} VND
+         | Tổng cộng: ${total.toLocaleString()} VND`;
+    };
+  </script>
+</body>
+</html>

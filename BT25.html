@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính tổng các số chia hết cho 3</title>
+</head>
+<body>
+  <h2>Tính tổng các số chia hết cho 3 từ 1 đến n</h2>
+
+  <label>Nhập số n:</label><br>
+  <input type="number" id="number" placeholder="Ví dụ: 10"><br><br>
+
+  <button onclick="calculateSum()">Tính tổng</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function tính tổng các số chia hết cho 3 từ 1 đến n
+    const sumDivisibleBy3 = n => {
+      let sum = 0;
+      for (let i = 1; i <= n; i++) {
+        if (i % 3 === 0) sum += i;
+      }
+      return sum;
+    };
+
+    // Xử lý khi bấm nút
+    const calculateSum = () => {
+      const n = parseInt(document.getElementById("number").value);
+
+      if (isNaN(n) || n < 1) {
+        document.getElementById("result").textContent = "Vui lòng nhập số n hợp lệ (>= 1)!";
+        return;
+      }
+
+      const total = sumDivisibleBy3(n);
+      document.getElementById("result").textContent = 
+        `Tổng các số chia hết cho 3 từ 1 đến ${n} là: ${total}`;
+    };
+  </script>
+</body>
+</html>

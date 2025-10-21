@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kiểm tra số Palindrome</title>
+</head>
+<body>
+  <h2>Kiểm tra số nguyên có phải là số Palindrome</h2>
+  <input type="number" id="inputNumber" placeholder="Nhập số nguyên">
+  <button onclick="checkPalindrome()">Kiểm tra</button>
+  <p id="result"></p>
+
+  <script>
+    // Arrow function kiểm tra số Palindrome
+    const isPalindrome = (n) => {
+      const str = Math.abs(n).toString(); // Loại bỏ dấu âm nếu có
+      const reversed = str.split('').reverse().join('');
+      return str === reversed;
+    };
+
+    // Hàm xử lý khi nhấn nút
+    const checkPalindrome = () => {
+      const number = parseInt(document.getElementById("inputNumber").value);
+      const result = isPalindrome(number);
+      document.getElementById("result").innerText = 
+        result 
+        ? `${number} là số Palindrome.` 
+        : `${number} không phải là số Palindrome.`;
+    };
+  </script>
+</body>
+</html>

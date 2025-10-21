@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Các số chia hết cho 7 từ 1 đến 100</title>
+</head>
+<body>
+  <h2>In ra các số từ 1 đến 100 chia hết cho 7</h2>
+
+  <button onclick="showNumbers()">Hiển thị kết quả</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function tạo danh sách các số chia hết cho 7 từ 1 đến 100
+    const numbersDivisibleBy7 = () => {
+      let result = [];
+      for (let i = 1; i <= 100; i++) {
+        if (i % 7 === 0) result.push(i);
+      }
+      return result;
+    };
+
+    // Xử lý khi bấm nút
+    const showNumbers = () => {
+      const nums = numbersDivisibleBy7();
+      document.getElementById("result").textContent =
+        `Các số chia hết cho 7 từ 1 đến 100 là: ${nums.join(", ")}`;
+    };
+  </script>
+</body>
+</html>

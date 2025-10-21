@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>So sánh 2 số nguyên</title>
+</head>
+<body>
+  <h2>So sánh 2 số nguyên và in ra số lớn hơn</h2>
+
+  <input type="number" id="numA" placeholder="Nhập số A">
+  <input type="number" id="numB" placeholder="Nhập số B">
+  <button onclick="compare()">Thực hiện</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function so sánh 2 số nguyên
+    const compareNumbers = (a, b) => {
+      if (a === b) return "Hai số bằng nhau.";
+      return `Số lớn hơn là: ${a > b ? a : b}`;
+    };
+
+    // Xử lý khi bấm nút
+    const compare = () => {
+      const a = parseInt(document.getElementById("numA").value);
+      const b = parseInt(document.getElementById("numB").value);
+
+      if (isNaN(a) || isNaN(b)) {
+        document.getElementById("result").textContent = "Vui lòng nhập đủ hai số!";
+      } else {
+        document.getElementById("result").textContent = compareNumbers(a, b);
+      }
+    };
+  </script>
+</body>
+</html>

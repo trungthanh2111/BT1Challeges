@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra số chẵn (Arrow Function)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background: #111827;
+      color: #fff;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    p {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kiểm tra số chẵn</h2>
+    <input type="number" id="number" placeholder="Nhập số n">
+    <button id="checkBtn">Kiểm tra</button>
+    <p id="result">Kết quả: </p>
+  </div>
+
+  <script>
+    // Arrow function kiểm tra số chẵn
+    const checkEven = () => {
+      const n = parseInt(document.getElementById('number').value);
+      if (isNaN(n)) {
+        alert("Vui lòng nhập một số nguyên hợp lệ!");
+        return;
+      }
+
+      const resultText = (n % 2 === 0) 
+        ? `${n} là số chẵn `
+        : `${n} là số lẻ `;
+
+      document.getElementById('result').textContent = `Kết quả: ${resultText}`;
+    };
+
+    // Gắn sự kiện click cho nút
+    document.getElementById('checkBtn').addEventListener('click', checkEven);
+  </script>
+</body>
+</html>

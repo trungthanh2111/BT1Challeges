@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra số Armstrong</title>
+</head>
+<body>
+  <h2>Kiểm tra số có phải là số Armstrong</h2>
+
+  <input type="number" id="numInput" placeholder="Nhập số nguyên dương">
+  <button onclick="checkArmstrong()">Thực hiện</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function kiểm tra số Armstrong
+    // Số Armstrong là số có tổng các chữ số mũ bằng số lượng chữ số = chính nó.
+    const isArmstrong = num => {
+      const str = num.toString();
+      const n = str.length;
+      const sum = str.split('').reduce((acc, digit) => acc + Math.pow(Number(digit), n), 0);
+      return sum === num;
+    };
+
+    // Xử lý khi bấm nút
+    const checkArmstrong = () => {
+      const num = parseInt(document.getElementById("numInput").value);
+
+      if (isNaN(num) || num < 0) {
+        document.getElementById("result").textContent = "Vui lòng nhập số nguyên dương!";
+        return;
+      }
+
+      if (isArmstrong(num)) {
+        document.getElementById("result").textContent = `${num} là số Armstrong.`;
+      } else {
+        document.getElementById("result").textContent = `${num} không phải là số Armstrong.`;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đổi số giờ sang giây</title>
+</head>
+<body>
+  <h2>Đổi số giờ sang giây</h2>
+
+  <label>Nhập số giờ:</label><br>
+  <input type="number" id="hours" placeholder="Ví dụ: 2"><br><br>
+
+  <button onclick="convertToSeconds()">Thực hiện</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function đổi giờ sang giây
+    const hoursToSeconds = hours => hours * 60 * 60;
+
+    // Xử lý khi bấm nút
+    const convertToSeconds = () => {
+      const hours = parseFloat(document.getElementById("hours").value);
+
+      if (isNaN(hours) || hours < 0) {
+        document.getElementById("result").textContent = "Vui lòng nhập số giờ hợp lệ!";
+        return;
+      }
+
+      const seconds = hoursToSeconds(hours);
+      document.getElementById("result").textContent = 
+        `${hours} giờ = ${seconds.toLocaleString()} giây`;
+    };
+  </script>
+</body>
+</html>

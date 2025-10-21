@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lấy ký tự đầu và cuối của chuỗi</title>
+</head>
+<body>
+  <h2>Lấy ký tự đầu và cuối của chuỗi</h2>
+
+  <input type="text" id="inputStr" placeholder="Nhập chuỗi bất kỳ">
+  <button onclick="getFirstLast()">Thực hiện</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function lấy ký tự đầu và cuối
+    const getFirstAndLast = str => {
+      if (str.length === 0) return "Chuỗi rỗng!";
+      return `Ký tự đầu: '${str[0]}', ký tự cuối: '${str[str.length - 1]}'`;
+    };
+
+    // Xử lý khi bấm nút
+    const getFirstLast = () => {
+      const input = document.getElementById("inputStr").value.trim();
+      document.getElementById("result").textContent = getFirstAndLast(input);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tính tổng các chữ số</title>
+</head>
+<body>
+  <h2>Tính tổng các chữ số của một số nguyên</h2>
+  <input type="number" id="inputNumber" placeholder="Nhập số nguyên">
+  <button onclick="sumDigits()">Tính tổng</button>
+  <p id="result"></p>
+
+  <script>
+    // Arrow function tính tổng các chữ số
+    const digitSum = (n) => {
+      n = Math.abs(n); // Loại bỏ dấu âm nếu có
+      return n.toString()
+              .split('')
+              .reduce((sum, digit) => sum + parseInt(digit), 0);
+    };
+    // Hàm xử lý khi nhấn nút
+    const sumDigits = () => {
+      const number = parseInt(document.getElementById("inputNumber").value);
+      const total = digitSum(number);
+      document.getElementById("result").innerText =  `Tổng các chữ số của ${number} là: ${total}`;
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kiểm tra số chính phương</title>
+</head>
+<body>
+  <h2>Kiểm tra số nguyên có phải là số chính phương</h2>
+  <input type="number" id="inputNumber" min="0" placeholder="Nhập số nguyên">
+  <button onclick="checkPerfectSquare()">Kiểm tra</button>
+  <p id="result"></p>
+
+  <script>
+    // Arrow function kiểm tra số chính phương
+    const isPerfectSquare = (n) => {
+      if (n < 0) return false;
+      const sqrt = Math.sqrt(n);
+      return Number.isInteger(sqrt);
+    };
+
+    // Hàm xử lý khi nhấn nút
+    const checkPerfectSquare = () => {
+      const number = parseInt(document.getElementById("inputNumber").value);
+      const result = isPerfectSquare(number);
+      document.getElementById("result").innerText = 
+        result 
+        ? `${number} là số chính phương.` 
+        : `${number} không phải là số chính phương.`;
+    };
+  </script>
+</body>
+</html>

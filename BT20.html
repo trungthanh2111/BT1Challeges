@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đổi số nhị phân sang thập phân</title>
+</head>
+<body>
+  <h2>Chuyển đổi số nhị phân sang thập phân</h2>
+
+  <label>Nhập số nhị phân:</label><br>
+  <input type="text" id="binary" placeholder="Ví dụ: 1011"><br><br>
+
+  <button onclick="convertBinaryToDecimal()">Chuyển đổi</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Arrow function chuyển đổi nhị phân -> thập phân
+    const binaryToDecimal = binary => parseInt(binary, 2);
+
+    // Xử lý khi bấm nút
+    const convertBinaryToDecimal = () => {
+      const binary = document.getElementById("binary").value.trim();
+
+      // Kiểm tra hợp lệ: chỉ chứa 0 và 1
+      if (!/^[01]+$/.test(binary)) {
+        document.getElementById("result").textContent = "Vui lòng nhập số nhị phân hợp lệ (chỉ gồm 0 và 1)!";
+        return;
+      }
+
+      const decimal = binaryToDecimal(binary);
+      document.getElementById("result").textContent = 
+        `Số thập phân tương ứng là: ${decimal}`;
+    };
+  </script>
+</body>
+</html>

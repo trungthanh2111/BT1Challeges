@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kiểm tra dấu của hai số</title>
+</head>
+<body>
+  <h2>Kiểm tra hai số có cùng dấu hay không</h2>
+  <input type="number" id="number1" placeholder="Số thứ nhất">
+  <input type="number" id="number2" placeholder="Số thứ hai">
+  <button onclick="checkSameSign()">Kiểm tra</button>
+  <p id="result"></p>
+
+  <script>
+    // Arrow function kiểm tra cùng dấu
+    const haveSameSign = (a, b) => {
+      return (a === 0 || b === 0) ? false : (a > 0 && b > 0) || (a < 0 && b < 0);
+    };
+
+    // Hàm xử lý khi nhấn nút
+    const checkSameSign = () => {
+      const num1 = parseFloat(document.getElementById("number1").value);
+      const num2 = parseFloat(document.getElementById("number2").value);
+      const result = haveSameSign(num1, num2);
+      document.getElementById("result").innerText = 
+        result 
+        ? `${num1} và ${num2} có cùng dấu.` 
+        : `${num1} và ${num2} không có cùng dấu.`;
+    };
+  </script>
+</body>
+</html>
